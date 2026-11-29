@@ -342,7 +342,7 @@ enum AutoCaptionsGenerator {
     to destination: URL,
   ) async throws -> BlockAudio? {
     guard try engine.block.supportsFill(block) else { return nil }
-    let fill = try engine.block.getFill(block)
+    guard let fill = try engine.block.getFill(block) else { return nil }
     guard try isAudible(fill, engine: engine) else { return nil }
     try await engine.block.forceLoadAVResource(fill)
     guard try engine.block.getAudioTrackCountFromVideo(fill) > 0 else { return nil }

@@ -27,6 +27,7 @@ final class TimelineCuesTests: XCTestCase {
     XCTAssertEqual(AutoCaptionsGenerator.timelineCues(from: [block(cues, timeOffset: 0)]), cues)
   }
 
+  // @requirement(video-captions/generate-captions-automatically/generate-follows-clip-timing)
   func testOffsetShiftsBothEndpoints() {
     let cues = [SubtitleCue(start: 1, end: 2.5, text: "a")]
     XCTAssertEqual(
@@ -47,6 +48,7 @@ final class TimelineCuesTests: XCTestCase {
     ])
   }
 
+  // @requirement(video-captions/generate-captions-automatically/generate-follows-clip-timing)
   func testTrimWindowDropsOutsideCuesAndRebasesTheRest() {
     // A video clip trimmed to source [2, 5) and placed at timeline 10: the cue at source 1 is trimmed
     // away, the cue at source 6 is past the trim end, and the cue at source 3 maps to 10 + (3 - 2) = 11.
@@ -137,6 +139,7 @@ final class TimelineCuesTests: XCTestCase {
     )
   }
 
+  // @requirement(video-captions/generate-captions-automatically/generate-follows-clip-timing)
   func testPlaybackSpeedScalesTheTrimWindowAndCueDurations() {
     // Source [4, 12) at 2x is reported as trim offset 2 and length 4, placed at timeline 10. The source-2
     // cue is before the trim in-point; the source [8, 10) cue maps to 10 + (8 - 4) / 2 = 12 and plays
@@ -165,6 +168,7 @@ final class TimelineCuesTests: XCTestCase {
 
   // MARK: - Source ranking
 
+  // @requirement(video-captions/generate-captions-automatically/generate-prefers-voiceover-speech)
   func testVoiceoverSuppressesTheVideoCuesItSpeaksOver() {
     // A 60s video with its own audio and a voiceover recorded over seconds 10–20, narrating for the first
     // second of it. Only the second the narrator actually speaks is taken from the video.
@@ -184,6 +188,7 @@ final class TimelineCuesTests: XCTestCase {
     ])
   }
 
+  // @requirement(video-captions/generate-captions-automatically/generate-prefers-voiceover-speech)
   func testAVoiceoverGivesUpTheStretchesItIsSilentFor() {
     // The reported gap. A voiceover clip runs from 10 to 40 but the narrator only speaks for its first
     // second, so the video keeps everything it says in the remaining 29 — claiming the whole clip would
@@ -251,6 +256,7 @@ final class TimelineCuesTests: XCTestCase {
                    [SubtitleCue(start: 2, end: 3, text: "video")])
   }
 
+  // @requirement(video-captions/generate-captions-automatically/generate-prefers-voiceover-speech)
   func testAVideoOutranksAMusicTrackPlayingUnderIt() {
     // A song's transcribed lyrics must not displace the dialogue of the clip they play under.
     let music = block([SubtitleCue(start: 1, end: 4, text: "lyrics")], source: .audio, timeOffset: 0)
@@ -271,6 +277,7 @@ final class TimelineCuesTests: XCTestCase {
     ])
   }
 
+  // @requirement(video-captions/generate-captions-automatically/generate-prefers-voiceover-speech)
   func testTwoOverlappingClipsOfEqualRankAreResolvedByTimelinePosition() {
     // The earlier clip wins the moments it is speaking; the later one still captions what it says outside
     // them, both inside the overlap and past it.
